@@ -11,24 +11,16 @@ your router, the app says so and does not fake the result.
 
 ---
 
-## 1. What was found on this machine
+## 1. How it works
 
-The first start inspects the environment automatically. The build in this
-repository was developed and tested on:
+At first start the app inspects the environment automatically. It measures the
+local network interface, gateway, latency and Wi‑Fi details, then discovers
+LAN devices with ARP and an ICMP sweep. All data stays on your machine in aa
+local SQLite database.
 
-| Item | Value |
-| --- | --- |
-| Host OS | Windows 11 |
-| Wi‑Fi adapter | Realtek 8852BE (Wi‑Fi 6) |
-| Host LAN address | 192.168.1.14/24 |
-| Gateway | 192.168.1.1 |
-| Router | TOPNET VN020‑FN6 (Realtek SDK web UI, `RTK Web 0.9`) |
-| Router API | **None public** — only an MD5 login form at `/login.htm` |
-| Devices found | Gateway + 2 LAN clients (ARP + ICMP sweep) |
-
-Because the router exposes no management API, the running configuration uses
-the **local agent**. It measures real data and discovers devices, but it cannot
-block or limit other devices. This is shown in the UI, not hidden.
+If your router does not expose a management API, the app uses the **local
+agent**. It measures real data and discovers devices, but it cannot block or
+limit other devices. The UI shows this clearly, not hidden.
 
 To enable control, connect a router from the supported list in
 **Settings → Router**, or install the optional OpenWrt QoS helper
@@ -188,7 +180,7 @@ Vite proxies `/api` to `http://127.0.0.1:8760`.
 | MikroTik RouterOS 7 (REST) | ✅ DHCP leases | ✅ filter rule | ✅ simple queue | ✅ queue priority | ⚠️ WAN only |
 | UniFi Network (API key) | ✅ controller clients | ✅ stamgr | ✅ bandwidth profile | ❌ | ✅ |
 | Local agent (no API) | ✅ ARP/ICMP | ❌ | ❌ | ❌ | ❌ |
-| TOPNET VN020‑FN6 | ✅ ARP/ICMP only | ❌ | ❌ | ❌ | ❌ |
+| Router with no public API | ✅ ARP/ICMP only | ❌ | ❌ | ❌ | ❌ |
 
 **OpenWrt setup**
 1. Enable ubus HTTP access; create a user that can call `session`, `system`,
@@ -282,7 +274,7 @@ devices, rules and schedules.
 
 | Symptom | Cause / fix |
 | --- | --- |
-| "Local agent mode" notice | Your router has no API. This is expected for TOPNET/Realtek. |
+| "Local agent mode" notice | Your router has no public API. Connect a supported router to enable control. |
 | Device list is short | Some devices ignore ICMP; check the router admin page or use a supported router. |
 | Limits show "policy only" | The router cannot shape that client. Install the OpenWrt helper or add a controller. |
 | Speed test fails | No internet access, or Cloudflare blocked. The error is shown, not hidden. |
@@ -319,9 +311,9 @@ Interactive docs: `http://localhost:8760/docs`.
 
 ## 11. Build status
 
-- Backend imports and runs on Python 3.14 / Windows 11.
+- Backend imports and runs on Python 3.14.
 - Frontend type‑checks and builds (`npm run build`).
-- Verified against the live network: discovery found the gateway and two LAN
+- Verified against a live home network: discovery found the gateway and LAN
   clients; latency, packet loss, SSID and link rate are real values; the AI rule
   engine answered with measured facts; proposals were created; manual mode
   refused execution; AI Assist approval failed honestly because the local agent
