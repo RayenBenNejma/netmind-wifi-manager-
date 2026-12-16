@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-ink-950 text-slate-200 font-sans antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(34, 211, 238, 0.07), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(59, 130, 246, 0.08), transparent 60%),
+    linear-gradient(180deg, #05080f 0%, #070b14 100%);
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #1b2a45;
+  border-radius: 999px;
+  border: 2px solid #080d18;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/[0.06] bg-ink-900/70 shadow-card backdrop-blur;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:border-accent/25 hover:shadow-glow;
+  }
+  .label {
+    @apply text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500;
+  }
+  .metric {
+    @apply font-mono text-2xl font-medium tracking-tight text-slate-50;
+  }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-ink-800/80 px-3 py-2 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-accent/50 focus:ring-2 focus:ring-accent/10;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-ink-950 hover:bg-accent-soft;
+  }
+  .btn-blue {
+    @apply btn bg-accent-blue text-white hover:bg-blue-500;
+  }
+  .btn-ghost {
+    @apply btn border border-white/10 bg-white/[0.03] text-slate-200 hover:border-white/20 hover:bg-white/[0.06];
+  }
+  .btn-danger {
+    @apply btn border border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium;
+  }
+  .table-head {
+    @apply text-left text-[11px] font-medium uppercase tracking-wider text-slate-500;
+  }
+  .row {
+    @apply border-t border-white/[0.05];
+  }
+  .nav-item {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-400 transition-all hover:bg-white/[0.04] hover:text-slate-100;
+  }
+  .nav-item-active {
+    @apply bg-accent/[0.08] text-accent shadow-[inset_2px_0_0_0_#22d3ee];
+  }
+}
